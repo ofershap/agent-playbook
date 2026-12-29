@@ -1,21 +1,12 @@
 # Agent Playbook
 
-> Agent Playbook is an MIT-licensed collection of 12 task-specific Agent Skills for Cursor and Claude Code, with a safe local Bash installer. It supports research, debugging, architecture, testing, implementation, review, security and validation.
+> Open-source adaptive prompt enrichment for AI coding agents, Cursor and Claude Code. Write natural-language engineering requests and let the agent add relevant missing checks; use /enrich for a preview.
 
-- [README](https://github.com/ofershap/agent-playbook/blob/main/README.md): overview, motivation, installation, examples, limitations and FAQ.
-- [Installer](https://github.com/ofershap/agent-playbook/blob/main/install.sh): personal or project installation; preserves existing skills.
-- [/investigate](https://github.com/ofershap/agent-playbook/blob/main/skills/investigate/SKILL.md)
-- [/research](https://github.com/ofershap/agent-playbook/blob/main/skills/research/SKILL.md)
-- [/alternatives](https://github.com/ofershap/agent-playbook/blob/main/skills/alternatives/SKILL.md)
-- [/design](https://github.com/ofershap/agent-playbook/blob/main/skills/design/SKILL.md)
-- [/edge-cases](https://github.com/ofershap/agent-playbook/blob/main/skills/edge-cases/SKILL.md)
-- [/test-plan](https://github.com/ofershap/agent-playbook/blob/main/skills/test-plan/SKILL.md)
-- [/implement](https://github.com/ofershap/agent-playbook/blob/main/skills/implement/SKILL.md)
-- [/review](https://github.com/ofershap/agent-playbook/blob/main/skills/review/SKILL.md)
-- [/security-review](https://github.com/ofershap/agent-playbook/blob/main/skills/security-review/SKILL.md)
-- [/validate](https://github.com/ofershap/agent-playbook/blob/main/skills/validate/SKILL.md)
-- [/simplify](https://github.com/ofershap/agent-playbook/blob/main/skills/simplify/SKILL.md)
-- [/challenge](https://github.com/ofershap/agent-playbook/blob/main/skills/challenge/SKILL.md)
+- [README](https://github.com/ofershap/agent-playbook/blob/main/README.md): purpose, setup, examples and limitations.
+- [Enrich skill](https://github.com/ofershap/agent-playbook/blob/main/skills/enrich/SKILL.md): preview-only prompt enrichment.
+- [Automatic rule](https://github.com/ofershap/agent-playbook/blob/main/rules/auto.md): adaptive engineering guidance.
+- [Installer](https://github.com/ofershap/agent-playbook/blob/main/install.sh): native personal and project installation.
+- [Evaluation cases](https://github.com/ofershap/agent-playbook/blob/main/evals/cases.md): proposed benchmark; not results.
 - [Author portfolio](https://gitshow.dev/ofershap)
 
-The skills guide AI agent behavior; they do not guarantee correctness, enforce security, or replace human approval.
+The playbook guides model behavior; it does not intercept prompts, enforce security or guarantee correctness. No additional model service is required.
