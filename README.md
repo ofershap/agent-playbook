@@ -20,7 +20,7 @@
 
 When working with coding agents, I naturally write short instructions: investigate the issue, compare alternatives, implement the fix, show me the diff. I don't want to memorize twelve commands or remember every engineering consideration in every prompt.
 
-Agent Playbook helps the agent recognize the task and fill in relevant gaps, such as evidence, edge cases, security, trade-offs, structured logging and tests. It keeps my intent and skips irrelevant process.
+The recurring gap in my own work was not asking for research or alternatives. It was what happens after I say **build it**: does the agent preserve the plan, reuse existing flows and actually prove the user experience works? Agent Playbook targets that gap.
 
 ## What is Agent Playbook?
 
@@ -28,7 +28,7 @@ Agent Playbook is a portable prompt enrichment skill and optional adaptive rules
 
 | Mode | How it works |
 | --- | --- |
-| **Automatic (recommended)** | Write normal requests. The rule guides the agent to add relevant engineering checks while working. Simple tasks stay simple. |
+| **Automatic (optional)** | Write normal requests. The rule guides the agent to add relevant engineering checks while working. Simple tasks stay simple. |
 | **Preview** | Use `/enrich` to see a better prompt before deciding whether to run it. No implementation occurs in this mode. |
 
 ```text
@@ -37,7 +37,7 @@ Your request → Understand intent and stage → Add relevant missing checks
            Preview or work within approved scope
 ```
 
-The agent does not need to apply every practice every time. Existing project instructions and tool permissions still apply.
+The rule is intentionally compact. It is always in context when enabled, even for simple tasks. If your project rules already cover these practices, skip the automatic rule or use only the missing guidance. Existing project instructions and tool permissions still apply.
 
 ## Quick start
 
@@ -79,6 +79,20 @@ These examples illustrate intended behavior, not measured model outputs.
 | Implement the recommended solution, add logs, run tests and show the diff. | Preserve scope, add relevant regression tests, use structured logs without sensitive data, report checks and show the diff. |
 | Rename a variable. | Nothing unnecessary. |
 
+**A before/after example from real follow-up feedback**
+
+The following is an anonymized reconstruction of a real interaction, not a recorded output of this skill. After approving a search feature with keyboard navigation, the developer said:
+
+> Build it.
+
+The agent implemented it, but the developer had to ask whether the full flow was tested, then reported problems with the empty state and keyboard navigation.
+
+An enriched instruction would be:
+
+> Implement the agreed search flow using existing components. Keep the diff minimal. Done when empty results, multiple results, loading and error states, and the agreed arrow-key navigation work in the actual UI. Run the relevant regression tests and exercise the real flow. Report what you verified and what you could not verify.
+
+This is the behavior we want to validate, not proof that the rule produces it.
+
 **Preview example**
 
 ```text
@@ -105,7 +119,7 @@ git pull
 bash install.sh --update --auto
 ```
 
-Use the same target and project options as your first installation. Updates only replace unchanged copies managed by the installer. Existing custom files are preserved.
+Use the same target and project options as your first installation. Updates only replace unchanged copies managed by the installer. Existing custom files are preserved. Installing an exactly matching unmarked file records it as managed, without changing its content.
 
 Earlier versions installed 12 separate skills. They are no longer part of the default playbook. The installer does not delete existing skills. If you installed the original version, you can remove the old managed skill folders you no longer use after reviewing them. For reference, the [original command collection](https://github.com/ofershap/agent-playbook/tree/a31d9dfd591729c967f36655628fb59503a1ce4e) remains in Git history.
 
@@ -113,13 +127,13 @@ To turn off automatic mode, remove only the installed Agent Playbook rule (or it
 
 ## How we evaluate this
 
-Adoption first, optimization second. The goal is better outcomes with less effort, not longer prompts. See [evaluation cases](evals/cases.md) for a proposed comparison with ordinary prompts using the same model. We have installer tests, not evidence of model-quality improvements yet.
+Adoption first, optimization second. The goal is better outcomes with less effort, not longer prompts. See [evaluation cases](evals/cases.md) for a proposed comparison with ordinary prompts using the same model. The cases include recurring, anonymized follow-up corrections from actual development sessions. We have installer tests, not evidence of model-quality improvements yet. Use the [results template](evals/results-template.md) to compare ordinary project rules with the optional enrichment rule; track corrective follow-ups, real flow checks, rework and tokens. Preview may add friction, especially if your agent already has a good Plan mode.
 
 ```bash
 bash tests/install-test.sh
 ```
 
-Tests cover installation, repeat runs, dry-run, auto rules, updates and conflict preservation in temporary directories. They do not launch Cursor or Claude Code.
+Tests cover installation, repeat runs, dry-run, auto rules, updates, identical-file adoption and conflict preservation in temporary directories. They do not launch Cursor or Claude Code.
 
 ## FAQ
 

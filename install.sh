@@ -47,7 +47,15 @@ install_file() {
   fi
   if [ -e "$dest" ]; then
     if [ ! -f "$dest" ]; then printf 'SKIP conflict: %s\n' "$dest"; return; fi
-    if cmp -s "$src" "$dest"; then printf 'UNCHANGED %s\n' "$dest"; return; fi
+    if cmp -s "$src" "$dest"; then
+      if [ ! -e "$marker" ]; then
+        printf 'ADOPT identical: %s\n' "$dest"
+        if [ "$dry" -eq 0 ]; then fingerprint "$dest" > "$marker"; fi
+      else
+        printf 'UNCHANGED %s\n' "$dest"
+      fi
+      return
+    fi
     if [ "$update" -ne 1 ] || [ ! -f "$marker" ]; then printf 'SKIP existing: %s\n' "$dest"; return; fi
     if [ "$(cat "$marker")" != "$(fingerprint "$dest")" ]; then
       printf 'SKIP locally modified: %s\n' "$dest"; return

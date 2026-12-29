@@ -39,5 +39,25 @@ ln -s "$tmp/project/.cursor/skills/enrich" "$tmp/other/.cursor/skills/enrich"
 bash "$repo/install.sh" --project "$tmp/other" --target cursor --update > /dev/null
 [ -L "$tmp/other/.cursor/skills/enrich" ]
 [ ! -e "$tmp/other/.claude" ]
+# Adopt an identical unmanaged file, but do not alter it or claim it on dry run.
+adopt="$tmp/adopt"
+mkdir -p "$adopt/.claude/skills/enrich" "$adopt/.claude/rules"
+cp "$repo/skills/enrich/SKILL.md" "$adopt/.claude/skills/enrich/SKILL.md"
+cp "$repo/rules/auto.md" "$adopt/.claude/rules/agent-playbook.md"
+skill_marker="$adopt/.claude/skills/enrich/.agent-playbook-checksum"
+rule_marker="$adopt/.claude/rules/.agent-playbook-checksum"
+bash "$repo/install.sh" --project "$adopt" --target claude --auto --dry-run > "$tmp/adopt-dry.log"
+[ "$(grep -c '^ADOPT identical' "$tmp/adopt-dry.log")" -eq 2 ]
+[ ! -e "$skill_marker" ] && [ ! -e "$rule_marker" ]
+bash "$repo/install.sh" --project "$adopt" --target claude --auto > "$tmp/adopt.log"
+[ "$(grep -c '^ADOPT identical' "$tmp/adopt.log")" -eq 2 ]
+[ "$(cat "$skill_marker")" = "$(cksum < "$adopt/.claude/skills/enrich/SKILL.md")" ]
+[ "$(cat "$rule_marker")" = "$(cksum < "$adopt/.claude/rules/agent-playbook.md")" ]
+# Unmanaged, different contents stay unmanaged.
+mkdir -p "$tmp/custom/.claude/skills/enrich"
+printf 'custom skill\n' > "$tmp/custom/.claude/skills/enrich/SKILL.md"
+bash "$repo/install.sh" --project "$tmp/custom" --target claude --update > /dev/null
+[ ! -e "$tmp/custom/.claude/skills/enrich/.agent-playbook-checksum" ]
+[ "$(cat "$tmp/custom/.claude/skills/enrich/SKILL.md")" = "custom skill" ]
 if bash "$repo/install.sh" --target invalid > /dev/null 2>&1; then exit 1; fi
 echo "All installer tests passed."
