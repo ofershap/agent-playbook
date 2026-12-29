@@ -1,8 +1,61 @@
-# Agent Playbook
+<p align="center">
+  <img src="assets/logo.svg" width="132" height="132" alt="Agent Playbook logo: an open engineering playbook with a three-step AI workflow and checkmark" />
+</p>
 
-**Engineering workflows for AI coding agents.**
+<h1 align="center">Agent Playbook | AI Coding Agent Skills for Cursor &amp; Claude Code</h1>
 
-A small, reusable collection of skills for Cursor and Claude Code. Make the agent do the research, expose trade-offs, test its work, and leave engineering judgment with you.
+<p align="center"><strong>Stop rewriting the same engineering prompts.</strong></p>
+
+<p align="center">
+  12 reusable Agent Skills for debugging, research, architecture, test planning, implementation, code review, security and validation. Give your AI coding agent a repeatable engineering workflow without giving up your judgment.
+</p>
+
+<p align="center">
+  <a href="#quick-start"><img src="https://img.shields.io/badge/Install-22c55e?style=for-the-badge" alt="Install Agent Playbook" /></a>
+  <a href="#the-playbook"><img src="https://img.shields.io/badge/12_Agent_Skills-6366f1?style=for-the-badge" alt="Browse 12 AI coding skills" /></a>
+  <a href="#examples"><img src="https://img.shields.io/badge/Examples-8b5cf6?style=for-the-badge" alt="See engineering workflow examples" /></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/ofershap/agent-playbook/stargazers"><img src="https://img.shields.io/github/stars/ofershap/agent-playbook?style=social" alt="GitHub stars" /></a>
+  <a href="https://github.com/ofershap/agent-playbook/actions/workflows/ci.yml"><img src="https://github.com/ofershap/agent-playbook/actions/workflows/ci.yml/badge.svg" alt="Installer CI tests" /></a>
+  <img src="https://img.shields.io/badge/Cursor-Agent_Skills-111111?logo=cursor" alt="Cursor Agent Skills" />
+  <img src="https://img.shields.io/badge/Claude_Code-Agent_Skills-D97757?logo=claude" alt="Claude Code Agent Skills" />
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="MIT license" /></a>
+  <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg" alt="Contributions welcome" /></a>
+</p>
+
+---
+
+## Why I built Agent Playbook
+
+AI coding agents can move fast, but vague prompts often produce an implementation before the problem is understood. You then spend time explaining the same things: find the root cause, compare alternatives, consider edge cases, write tests, and review the result independently.
+
+Agent Playbook turns those repeated instructions into reusable, task-specific engineering skills. It is not another AI model, framework, or autonomous coding platform. It is a lightweight set of workflows that run inside the tools you already use.
+
+The goal is not more prompts or more process. It is to make good engineering habits available when you actually need them.
+
+## What is Agent Playbook?
+
+Agent Playbook is an open-source collection of 12 portable `SKILL.md` files for Cursor and Claude Code. Each skill has a clear purpose, a workflow, and an expected output. Planning and review skills are read-only by default; implementation requires an explicitly approved scope.
+
+| Without a playbook | With Agent Playbook |
+| --- | --- |
+| Re-explain your preferred workflow in every conversation | Invoke a reusable slash command |
+| Ask the agent to fix a bug based on a guess | Investigate and collect evidence before editing |
+| Accept the first architecture it suggests | Compare trade-offs and challenge assumptions |
+| Let the same agent mark its own work as complete | Review independently and validate against acceptance criteria |
+| Load a long, always-on prompt into every task | Select only the skill needed for this task |
+
+## How it works
+
+```text
+Understand → Research → Compare → Design
+                                    ↓
+Validate  ← Review   ← Implement ← Test plan
+```
+
+Use one skill for a small task, or combine several for a risky change. No new runtime, API key or subscription is required by the playbook itself; your existing coding agent handles model calls and tools.
 
 ## Quick start
 
@@ -108,6 +161,52 @@ The tests use temporary directories, never your actual skills. They check both t
 ## References
 
 - [Cursor Agent Skills](https://cursor.com/changelog/2-4)
-- [Claude Code Skills documentation](https://code.claude.com/docs/en/skills)
+## Frequently asked questions
 
-Built for practical engineering judgment, with AI as a collaborator.
+### What are AI coding agent skills?
+
+Agent Skills are reusable instructions stored in a `SKILL.md` file. Cursor and Claude Code can load them when you invoke a skill, so you do not need to rewrite a detailed prompt for each engineering task.
+
+### Is Agent Playbook a Cursor extension or a Claude Code plugin?
+
+Neither. It installs native Agent Skills in the relevant directories. You can use the same source skills in both tools; there is no separate extension or server.
+
+### How is this different from AGENTS.md, CLAUDE.md or Cursor Rules?
+
+Project instructions define conventions that apply across tasks. Agent Playbook defines specific workflows you invoke when needed, such as investigating a bug or reviewing a diff. Keep your existing project rules and use these skills alongside them.
+
+### Can I use Agent Playbook for backend, frontend or AI engineering?
+
+Yes. The workflows are language-agnostic and adapt to the project context. They include guidance on distributed systems, API contracts, tenant isolation, agent tool calling and AI evaluations only when relevant to the task.
+
+### Is my code sent anywhere by the installer?
+
+The Bash installer only copies local skill files. It does not send code to a server, read secrets, or change AI provider settings. When you invoke a skill, normal data handling and permissions of your chosen coding agent still apply.
+
+### Does this guarantee correct or secure AI-generated code?
+
+No. The skills guide the agent's work, but do not enforce permissions or guarantee correctness. Review the actual changes and test results. Agent behavior depends on the model, context and available tools.
+
+## Related projects
+
+- [AI Context Kit](https://github.com/ofershap/ai-context-kit) - measure and manage the token cost of agent context.
+- [PR Rulebook](https://github.com/ofershap/pr-rulebook) - recover a team's actual review conventions from merged pull requests.
+- [AI PR Reviewer](https://github.com/ofershap/ai-pr-reviewer) - automated PR review as a GitHub Action.
+- [Vibe Guard](https://github.com/ofershap/vibe-guard) - security guidance for AI-assisted coding.
+
+## Contributing
+
+Have a better engineering workflow or a concrete failure case? Open an [issue](https://github.com/ofershap/agent-playbook/issues) or submit a pull request. See [CONTRIBUTING.md](CONTRIBUTING.md). For security reports, see [SECURITY.md](SECURITY.md).
+
+If this playbook saves you time, a star helps other developers discover it.
+
+## Author
+
+[![Made by ofershap](https://gitshow.dev/api/card/ofershap)](https://gitshow.dev/ofershap)
+
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=flat&logo=linkedin&logoColor=white)](https://linkedin.com/in/ofershap)
+[![GitHub](https://img.shields.io/badge/GitHub-Follow-181717?style=flat&logo=github&logoColor=white)](https://github.com/ofershap)
+
+## License
+
+[MIT](LICENSE) © Ofer Shapira.

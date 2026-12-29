@@ -1,0 +1,18 @@
+name: Installer CI
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check Bash syntax
+        run: bash -n install.sh && bash -n tests/install-test.sh
+      - name: Test installation and safe updates
+        run: bash tests/install-test.sh
