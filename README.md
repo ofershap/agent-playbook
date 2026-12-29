@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/logo.svg" width="132" height="132" alt="Agent Playbook logo" />
+  <img src="assets/prompt-enrichment-logo.svg" width="132" height="132" alt="Agent Playbook: a short prompt becomes an enriched prompt" />
 </p>
 
 <h1 align="center">Agent Playbook | Prompt Enrichment for AI Coding Agents</h1>
