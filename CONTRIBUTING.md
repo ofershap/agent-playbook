@@ -1,11 +1,12 @@
 # Contributing to Agent Playbook
 
-Keep skills small, portable and focused on one engineering outcome.
+Keep the interface simple: one enrichment skill and optional adaptive rules.
 
-1. Describe the real problem and the expected result.
-2. Add or update `skills/<name>/SKILL.md` with a descriptive name and description.
-3. Make approval boundaries, evidence requirements and failure behavior explicit.
-4. Do not introduce tool-specific features unless clearly documented. Do not include secrets, proprietary code or internal examples.
-5. Run `bash tests/install-test.sh` and document any manual agent test.
+1. Share a real prompt and a concrete missing engineering consideration.
+2. Explain what changed, when it applies, and when it should be skipped.
+3. Add a case to evals/cases.md with expected behavior and unwanted additions.
+4. Compare with an ordinary prompt where practical. Report both wins and losses, including token cost and user effort.
+5. Keep the manual skill and auto rule consistent while preserving the preview-only boundary.
+6. Run bash tests/install-test.sh and describe any live-agent testing.
 
-Open a pull request explaining the change, why it matters and how it was tested. Avoid unsupported claims about agent reliability, security or performance.
+Avoid unsupported claims. Do not publish proprietary code, secrets or private conversations.
